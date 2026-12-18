@@ -106,10 +106,18 @@ exécute `npm ci` puis `npm run build` sur Ubuntu/Node 22 à chaque push vers
 
 ## Déploiement
 
-Le déploiement est assuré par la plateforme Sites (vinext) à partir du
-commit poussé sur `main` : poussez, vérifiez que la CI est verte, puis que
-le build distant a bien pris le commit. Les dossiers `dist/`, `.wrangler/`
-et `.sites-runtime/` sont des artefacts locaux ignorés par Git.
+Depuis le 18 décembre 2026, le déploiement est automatique : le dépôt
+GitHub est branché au Worker Cloudflare `atelier-informatique-potvin`
+(Workers Builds). Chaque push sur `main` lance `npm run build` puis
+`npx wrangler deploy` (Node 22) et met le site en production. Le fichier
+[wrangler.jsonc](wrangler.jsonc) nomme le Worker existant, sans routes ni
+domaines : les domaines personnalisés attachés dans le tableau Cloudflare
+survivent aux déploiements. Avant ce branchement, le site en ligne datait
+d'un déploiement manuel du 14 octobre 2026 et les push ne déployaient rien.
+Attention : un push sur `main` part en production sans attendre la CI
+GitHub. En cas de problème, revenir à une version antérieure dans
+Cloudflare, onglet Déploiements. Les dossiers `dist/`, `.wrangler/` et
+`.sites-runtime/` sont des artefacts locaux ignorés par Git.
 
 ## Authentification (optionnel, non utilisé par les pages publiques)
 
