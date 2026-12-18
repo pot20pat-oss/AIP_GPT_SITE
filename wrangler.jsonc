@@ -4,9 +4,11 @@
   // (atelierpotvin.ca, aipcreation.ca, atelierinformatiquepotvin.ca)
   // sont attaches dans le tableau Cloudflare et survivent aux deploiements.
   // Les assets (dist/client) sont ajoutes par @cloudflare/vite-plugin au build.
+  // PAS de compatibility_flags ici : vite.config.ts declare deja nodejs_compat
+  // en ligne, et le plugin fusionne les deux sans dedupliquer — Cloudflare
+  // refuse alors le deploiement (code 10021, flag en double, prouve 18 dec. 2026).
   "name": "atelier-informatique-potvin",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-05-15",
-  "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true }
 }
