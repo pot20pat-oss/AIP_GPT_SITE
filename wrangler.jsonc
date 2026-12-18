@@ -1,0 +1,12 @@
+{
+  // Worker existant — le nom doit rester exactement celui-ci.
+  // Aucune route ni domaine ici : les domaines personnalises
+  // (atelierpotvin.ca, aipcreation.ca, atelierinformatiquepotvin.ca)
+  // sont attaches dans le tableau Cloudflare et survivent aux deploiements.
+  // Les assets (dist/client) sont ajoutes par @cloudflare/vite-plugin au build.
+  "name": "atelier-informatique-potvin",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true }
+}
