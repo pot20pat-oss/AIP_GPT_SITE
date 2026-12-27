@@ -25,7 +25,7 @@ export async function SiteHeader() {
         <Link href="/tarifs">Tarifs</Link>
         <Link href="/contact">Contact</Link>
       </nav>
-      <div className="header-contact header-contact-simple"><a className="header-phone" href="tel:+18193802999">{phone}</a><Link className="header-it-cta" href="/contact">Demander un dépannage</Link><Link className="header-web-cta" href="/contact">Parler de votre projet</Link></div>
+      <div className="header-contact header-contact-simple"><a className="header-phone" href="tel:+18193802999">{phone}</a><a className="header-it-cta" href="https://atelierpotvin.ca/contact">Demander un dépannage</a><a className="header-web-cta" href="https://aipconceptionweb.ca/contact">Parler de votre projet</a></div>
     </header>
   </>;
 }

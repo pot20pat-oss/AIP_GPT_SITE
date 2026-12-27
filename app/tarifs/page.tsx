@@ -12,7 +12,7 @@ async function isCreationDomain() {
 export async function generateMetadata(): Promise<Metadata> {
   const web = await isCreationDomain();
   const title = web ? "Tarifs création de sites Web | AIP Conception Web" : "Tarifs dépannage informatique | Atelier Informatique Potvin";
-  const description = web ? "Tarifs de création Web : site vitrine dès 1 500 $ et projets sur mesure selon les besoins." : "Tarifs informatiques AIP : diagnostic 60 $ et service informatique 80 $/h à Nicolet et dans les environs.";
+  const description = web ? "Tarifs de création Web : site vitrine dès 1 500 $ et projets sur mesure selon les besoins." : "Tarifs informatiques AIP : diagnostic 60 $, service informatique 80 $/h et déplacement 25 $ minimum à Nicolet et dans les environs.";
   const base = web ? webSiteUrl : siteUrl;
   return { title, description, alternates: { canonical: `${base}/tarifs` }, openGraph: { title, description, url: `${base}/tarifs`, type: "website", locale: "fr_CA" } };
 }
@@ -20,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const itPrices = [
   { name: "Diagnostic", price: "60 $", text: "Évaluation complète et soumission claire. Le diagnostic est crédité si vous faites effectuer la réparation." },
   { name: "Service informatique", price: "80 $ / h", text: "Réparation, optimisation, configuration, installation et assistance à distance." },
+  { name: "Déplacement", price: "25 $ minimum", text: "Service à domicile dans un rayon d’environ 50 km autour de Nicolet. Le montant exact du déplacement est confirmé avant l’intervention, selon votre secteur." },
 ];
 
 const webPackages = [
